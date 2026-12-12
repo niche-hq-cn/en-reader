@@ -428,14 +428,19 @@ python -m http.server 8899      # 任选静态服务器
 - 远端：`https://github.com/niche-hq-cn/en-reader`（组织 `niche-hq-cn`，public）。
 - 分支：现有 3 条——`main`（默认展示分支，受保护，须走 PR）、`baseline/v30`（干净回滚锚点，仅作基线）、`feature/v33-modular-upgrade`（拆解版升级开发分支，按 v31→v32→v33 顺序叠加提交）。
 - 分支与提交约定（一版本一提交、禁止直推 `main`、禁止强推、合并由管理员单独授权）详见 [UPGRADE_PLAN.md 第三节「分支与提交约定」](UPGRADE_PLAN.md)。
-- 提交：仅 1 个初始提交 `62ead4f chore: 初始化仓库，导入英语学习阅读器 v30 全部源码与配套`。
-- 未提交内容：`英语学习阅读器.html`（已修改至 v32 基线）、`agent_todo.js`、`mcp_bridge/`、`英语学习阅读器_待办核验版.html`、`变更日志_31`~`_33`、`备份/`。
+**已入库提交线（`feature/v33-modular-upgrade`）**：
+
+| 提交 | 内容 |
+|---|---|
+| `cceb6e6` | feat: 初始提交拆解版工程 en-reader-modular（v30 基线） |
+| `3045da7` | fix: 移除 index.html 重复引入 00-pdf-lib.js |
+| `a094664` | docs: 新增升级计划说明 UPGRADE_PLAN.md |
+| `3f068e3` | docs: 更新 README 分支现状与指向 UPGRADE_PLAN 第三节的跳转 |
+
+- 未入库（按约定）：单文件成品 `英语学习阅读器_待办核验版.html`、独立模块 `agent_todo.js`、`变更日志_31`~`_33`、`mcp_bridge/` 运行时队列、`备份/` 及发行包。单文件版仅作功能对照参考，不作为合并源。
 - `.gitignore` 策略：只纳入"人或会演进的资产"，排除 `离线翻译引擎/model/`（117 MB 可重下）、`*.bak*`、`__pycache__`、运行日志、系统杂项。
 
-**建议首次上传前**：
-1. 提交 v31–v33 变更，形成可追溯历史；
-2. 确认 `mcp_bridge/队列/` 内的运行时 JSON（含历史请求）是否需要清空后再入库；
-3. 为 13 MB 的 `ecdict.js` 与 21.6 MB 的 wasm 明确 LFS 或发布包策略。
+**后续待办**：v31→v32→v33 的拆分落地顺序、各版落点文件与验收标准，见 [UPGRADE_PLAN.md](UPGRADE_PLAN.md) 第二、四节。
 
 ---
 
@@ -452,7 +457,7 @@ python -m http.server 8899      # 任选静态服务器
 | PDF | 原版视图最多同时渲染 8 页，超长文档翻页仍有重排开销 | v1.0.2 实现 |
 | 移动端 | v1.0.2 仅完成构建与签名校验，**真机回归未提供** | BUILD_CHANGELOG 自述 |
 | 桌面端 | 构建记录未涉及代码签名，是否触发 SmartScreen 提示**未验证**（推测） | 推测项，需实测 |
-| 拆解版 | `index.html` 中 `js/00-pdf-lib.js` 被引入两次（第 9 行与第 228 行），属冗余加载，功能上无害 | 已核实，建议去重 |
+| 拆解版 | `index.html` 曾把 `js/00-pdf-lib.js` 引入两次（第 9 行与第 228 行），属冗余加载、功能无害 | 已修复（`3045da7` 删除第 228 行）；静态服务实测控制台 0 报错、script 标签 32 个 |
 | 文档 | `工程详细介绍_20261208.md` 的"前端未接入"结论已滞后于 v33 代码 | 已核实 |
 | 早期产物 | `英语学习阅读器_手机版.html` 停留在 v24 之前，与主线功能不一致 | 已核实 |
 
