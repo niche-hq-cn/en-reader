@@ -1,0 +1,35 @@
+/* [split] 源 index.html:132-165 | 通用按钮 / 卡片 / 视图容器 / 顶部栏 */
+/* ========== 通用按钮 ========== */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:var(--radius);font-size:14px;font-weight:500;transition:all .2s ease;background:var(--surface);color:var(--text);border:1px solid var(--border);}
+.btn:hover{background:var(--surface-2);border-color:var(--border-dark);transform:translateY(-1px);box-shadow:var(--shadow-sm);}
+.btn:active{transform:translateY(0);}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;border-color:transparent;box-shadow:0 2px 8px var(--primary-glow);}
+.btn-primary:hover{background:linear-gradient(135deg,var(--primary-dark),var(--primary));box-shadow:0 4px 16px var(--primary-glow);transform:translateY(-1px);}
+.btn-secondary{background:var(--surface-2);border-color:var(--border);}
+.btn-secondary:hover{background:var(--surface-3);}
+.btn-danger{color:var(--danger);border-color:var(--border);}
+.btn-danger:hover{background:var(--danger-light);border-color:rgba(239,68,68,.3);}
+.btn-sm{padding:6px 12px;font-size:13px;border-radius:var(--radius-sm);}
+.btn-sm:hover{transform:none;}
+.btn-icon{width:36px;height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--radius-sm);background:transparent;border:none;color:var(--text-2);font-size:18px;transition:all .2s;}
+.btn-icon:hover{background:var(--surface-2);color:var(--text);}
+.btn-icon.active{background:var(--primary);color:#fff;}
+
+/* ========== 卡片组件 ========== */
+.card{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);box-shadow:var(--shadow);transition:all .3s;}
+.card:hover{box-shadow:var(--shadow-md);border-color:var(--border-dark);}
+.card-header{padding:16px 20px;border-bottom:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;}
+.card-body{padding:20px;}
+.card-title{font-size:15px;font-weight:600;color:var(--text);}
+
+/* ========== 视图容器 ========== */
+.view{display:none;height:100vh;flex-direction:column;}
+.view.active{display:flex;}
+
+/* ========== 顶部栏 ========== */
+.topbar{display:flex;align-items:center;gap:16px;padding:0 28px;height:64px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0;z-index:10;box-shadow:0 1px 4px rgba(0,0,0,.03);}
+.topbar-title{font-size:19px;font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text);letter-spacing:-0.3px;}
+.topbar-subtitle{font-size:13px;color:var(--text-3);margin-left:8px;font-weight:400;}
+.topbar-back{display:flex;align-items:center;gap:6px;color:var(--text-2);font-size:14px;padding:6px 10px;border-radius:var(--radius-sm);transition:all .2s;}
+.topbar-back:hover{color:var(--primary);background:var(--primary-light);}
+

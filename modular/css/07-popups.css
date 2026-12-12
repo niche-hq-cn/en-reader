@@ -1,0 +1,141 @@
+/* [split] 源 index.html:404-543 | 弹窗 / 单词管理 / 翻译弹窗 / 本地词典 / 例句 / 生词篮 / 词组选择 / Toast */
+/* ========== 弹窗 ========== */
+.modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.4);z-index:1000;align-items:center;justify-content:center;}
+.modal-overlay.active{display:flex;}
+.modal{background:var(--surface);border-radius:12px;padding:24px;width:90%;max-width:420px;box-shadow:var(--shadow-lg);}
+.modal h3{font-size:18px;font-weight:600;margin-bottom:16px;}
+.modal-input{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-size:14px;margin-bottom:16px;}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;}
+
+/* 单词管理大弹窗 */
+.modal-lg{max-width:1080px !important;width:96vw;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;}
+.modal-lg h3{flex-shrink:0;}
+.wm-panel{flex:1;display:flex;flex-direction:column;min-height:0;margin-top:4px;}
+.wm-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--border-light);flex-shrink:0;}
+.wm-search{flex:1;min-width:200px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;background:var(--surface-2);}
+.wm-search:focus{border-color:var(--primary);background:var(--surface);box-shadow:0 0 0 3px var(--primary-glow);}
+.wm-select{height:36px;padding:0 10px;border:1px solid var(--border);border-radius:8px;font-size:13px;background:var(--surface);color:var(--text);}
+.wm-count{font-size:12px;color:var(--text-3);}
+.wm-btn{height:36px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:500;border:1px solid var(--border);background:var(--surface);color:var(--text-2);cursor:pointer;transition:all .15s;}
+.wm-btn:hover{background:var(--surface-2);color:var(--text);}
+.wm-btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;border-color:transparent;}
+.wm-btn-primary:hover{opacity:.9;color:#fff;}
+.wm-btn-danger{color:var(--danger);border-color:var(--border);}
+.wm-btn-danger:hover{background:var(--danger-light);border-color:rgba(239,68,68,.3);}
+.wm-btn:disabled{opacity:.45;cursor:not-allowed;}
+.wm-table-wrap{flex:1;overflow-y:auto;min-height:0;margin-top:12px;}
+.wm-table{width:100%;border-collapse:collapse;font-size:13px;}
+.wm-table th{position:sticky;top:0;background:var(--surface-3);color:var(--text-2);font-weight:600;text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);z-index:2;white-space:nowrap;}
+.wm-table td{padding:9px 10px;border-bottom:1px solid var(--border-light);vertical-align:top;}
+.wm-table tr:hover td{background:var(--surface-2);}
+.wm-table tr.selected td{background:var(--primary-light);}
+.wm-check{width:18px;height:18px;accent-color:var(--primary);cursor:pointer;vertical-align:middle;}
+.wm-word{font-weight:600;color:var(--primary);word-break:break-all;}
+.wm-pos{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px;color:var(--primary);background:var(--primary-light);margin-right:6px;}
+.wm-pos.empty{color:var(--text-3);background:var(--surface-2);}
+.wm-trans{color:var(--text);line-height:1.5;}
+.wm-type-tag{display:inline-block;padding:1px 6px;border-radius:8px;font-size:11px;}
+.wm-type-tag.word{color:#8b5e3c;background:#fdf0e3;}
+.wm-type-tag.phrase{color:#7c3aed;background:#f3e8ff;}
+.wm-src{font-size:12px;color:var(--text-3);word-break:break-all;}
+.wm-empty{text-align:center;padding:48px 20px;color:var(--text-3);font-size:13px;line-height:1.8;}
+.wm-row-actions{white-space:nowrap;}
+.wm-row-actions button{margin-right:6px;padding:2px 9px;font-size:12px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text-2);cursor:pointer;}
+.wm-row-actions button:hover{background:var(--surface-2);}
+.wm-row-actions .wm-del{color:var(--danger);}
+.wm-row-actions .wm-del:hover{background:var(--danger-light);}
+
+/* 翻译弹窗 */
+.translate-modal{max-width:420px;}
+.translate-modal .tm-word{font-size:20px;font-weight:700;color:var(--primary);margin-bottom:8px;}
+.translate-modal .tm-status{font-size:13px;color:var(--text-3);margin-bottom:12px;}
+.translate-modal .tm-trans{font-size:15px;line-height:1.6;margin-bottom:16px;min-height:24px;}
+.translate-modal .tm-edit{width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;font-size:14px;resize:vertical;margin-bottom:12px;display:none;}
+.translate-modal.editing .tm-trans{display:none;}
+.translate-modal.editing .tm-edit{display:block;}
+/* 本地词典（ECDICT）音标 / 标签块 */
+.tm-dict{display:none;margin-bottom:10px;padding:9px 12px;background:var(--bg-2,#f5f7fa);border:1px solid var(--border);border-radius:8px;}
+.tm-dict.on{display:block;}
+.translate-modal.editing .tm-dict{display:none!important;}
+.tm-dict-phon{font-family:Consolas,"Courier New",monospace;font-size:14px;color:var(--text-2);line-height:1.5;}
+.tm-dict-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;}
+.tm-dict-tag{font-size:11px;line-height:1;padding:3px 7px;border-radius:9px;background:rgba(79,109,245,.1);color:#4f6df5;}
+.tm-dict-tag.med{background:rgba(180,83,9,.12);color:#b45309;}
+.ft-dict{margin:4px 0 8px;padding:8px 10px;background:var(--bg-2,#f5f7fa);border-radius:8px;}
+.ft-dict-phon{font-family:Consolas,'Courier New',monospace;font-size:13px;color:var(--text-2);}
+.ft-dict .tm-dict-tags{margin-top:5px;}
+/* 例句库 */
+.tm-examples{margin-bottom:12px;}
+.tm-ex-title{font-size:13px;font-weight:600;color:var(--text-2);margin-bottom:8px;padding-bottom:4px;border-bottom:1px dashed var(--border);}
+.tm-ex-item{padding:8px 10px;background:var(--bg-2,#f5f7fa);border-radius:6px;margin-bottom:6px;}
+.tm-ex-sentence{font-size:13px;line-height:1.5;color:var(--text);margin-bottom:4px;}
+.tm-ex-trans{font-size:12px;line-height:1.5;color:var(--text-3);}
+
+/* ========== 生词篮缓冲区 ========== */
+.buffer-panel{width:280px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;height:100%;}
+.buffer-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.buffer-header h3{font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px;}
+.buffer-count{font-size:12px;color:var(--text-3);background:var(--surface-2);padding:2px 8px;border-radius:10px;}
+.buffer-tip{padding:10px 16px;font-size:11px;color:var(--text-3);line-height:1.6;background:var(--surface-2);border-bottom:1px solid var(--border);flex-shrink:0;}
+.buffer-content{flex:1;display:flex;flex-direction:column;overflow:hidden;min-height:0;}
+.buffer-list{flex:1;overflow-y:auto;padding:8px 12px;min-height:0;}
+.buffer-item{background:var(--surface-2);border-radius:8px;padding:10px 12px;margin-bottom:8px;transition:all .2s;position:relative;}
+.buffer-item.translating{opacity:.75;border-left:3px solid var(--warning);}
+.buffer-item.done{border-left:3px solid var(--success);}
+.buffer-item.failed{border-left:3px solid var(--danger);}
+.buffer-item.saved{border-left:3px solid var(--primary);}
+.buffer-trans-tabs{display:flex;gap:4px;margin-top:6px;margin-bottom:4px;}
+.buffer-trans-tab{font-size:11px;padding:2px 8px;border-radius:4px;cursor:pointer;color:var(--text-3);background:var(--bg-2,#f0f2f5);transition:all .15s;user-select:none;}
+.buffer-trans-tab.active{color:var(--primary);background:var(--primary-alpha, rgba(74,144,217,.12));font-weight:600;}
+.buffer-trans-tab:hover{color:var(--text-1);}
+.buffer-trans-body.hidden{display:none;}
+/* 生词篮同步改为「页签切换 + 单内容区」：默认离线直出，API/AI 点页签才取，不再上下堆叠 */
+.buffer-trans-tab.idle{color:var(--text-3);border:1px dashed var(--border);background:transparent;}
+.buffer-pane{margin-top:6px;border:1px solid var(--border);border-left:3px solid var(--border);border-radius:6px;padding:5px 8px;background:var(--surface);}
+.buffer-pane[data-ch="off"]{border-left-color:var(--success);}
+.buffer-pane[data-ch="api"]{border-left-color:var(--primary);}
+.buffer-pane[data-ch="ai"]{border-left-color:#7a4ff5;}
+.buffer-pane-b{font-size:12.5px;color:var(--text);line-height:1.5;word-break:break-word;}
+.buffer-pane-b.miss{color:var(--text-3);font-style:italic;}
+.buffer-pane-b.busy{color:var(--text-3);}
+.buffer-pane-via{font-size:10px;color:var(--text-3);margin-top:3px;display:flex;justify-content:space-between;gap:6px;}
+.buffer-item.is-phrase{background:#fffbea;}
+.buffer-item.is-phrase:hover{background:#fff5cc;}
+.buffer-word-row{display:flex;justify-content:space-between;align-items:center;gap:6px;}
+.buffer-word{font-size:14px;font-weight:600;color:var(--primary);}
+.buffer-status{font-size:11px;color:var(--text-3);white-space:nowrap;}
+.buffer-status.loading{color:var(--warning);}
+.buffer-status.done{color:var(--success);}
+.buffer-status.failed{color:var(--danger);}
+.buffer-status.saved{color:var(--primary);}
+.buffer-trans{font-size:13px;color:var(--text);margin-top:6px;line-height:1.5;}
+.buffer-actions{display:flex;gap:6px;margin-top:8px;}
+.buffer-actions button{padding:3px 10px;font-size:12px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text-2);cursor:pointer;}
+.buffer-actions button:hover{background:var(--surface-2);}
+.buffer-actions .act-save{color:var(--primary);border-color:var(--primary);}
+.buffer-actions .act-save:hover{background:var(--primary-light);}
+.buffer-actions .act-saved{color:var(--text-3);cursor:default;}
+.buffer-actions .act-remove{color:var(--danger);}
+.buffer-actions .act-remove:hover{background:#fff0f0;}
+.buffer-empty{text-align:center;padding:30px 16px;color:var(--text-3);font-size:13px;line-height:1.6;}
+.buffer-toolbar{padding:10px 12px;border-top:1px solid var(--border);display:flex;gap:8px;flex-shrink:0;}
+.buffer-toolbar .btn{flex:1;font-size:13px;padding:6px;justify-content:center;}
+.buffer-toolbar .btn:disabled{opacity:.5;cursor:not-allowed;}
+/* 词组选择 */
+.word-bubble.phrase-selected{background:#fff3cd;}
+#phrase-toolbar{position:absolute;background:var(--text);color:#fff;padding:6px 10px;border-radius:8px;font-size:13px;z-index:1000;display:none;align-items:center;gap:8px;box-shadow:var(--shadow-lg);white-space:nowrap;}
+#phrase-toolbar.show{display:flex;}
+#phrase-toolbar .pt-count{font-size:12px;color:#c0c4cc;}
+#phrase-toolbar .pt-saved-badge{font-size:11px;padding:2px 8px;background:var(--success,#67c23a);color:#fff;border-radius:10px;}
+#phrase-toolbar .pt-trans{font-size:13px;max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;}
+#phrase-toolbar .pt-btn{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;padding:3px 10px;border-radius:5px;font-size:12px;cursor:pointer;}
+#phrase-toolbar .pt-btn:hover{background:rgba(255,255,255,.15);}
+#phrase-toolbar .pt-btn.pt-primary{background:var(--primary);border-color:var(--primary);}
+#phrase-toolbar .pt-btn.pt-primary:hover{background:var(--primary-dark);}
+.loading-dots::after{content:'';animation:dots 1.5s infinite;}
+@keyframes dots{0%,20%{content:'';}40%{content:'.';}60%{content:'..';}80%,100%{content:'...';}}
+
+/* Toast 提示 */
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-60px);background:var(--text);color:#fff;padding:10px 24px;border-radius:8px;font-size:14px;z-index:2000;opacity:0;transition:all .3s;}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+

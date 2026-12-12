@@ -1,0 +1,73 @@
+/* [split] 源 index.html:737-808 | 响应式与触屏适配 / 移动端窄屏 */
+/* ========== 响应式与触屏适配 ========== */
+/* 触屏文本选区工具条（长按选词后浮动操作：收藏/AI解释/翻译） */
+.selection-toolbar{position:fixed;display:none;align-items:center;gap:4px;background:var(--text);color:#fff;padding:4px 6px;border-radius:10px;z-index:2400;box-shadow:var(--shadow-lg);max-width:calc(100vw - 16px);}
+.selection-toolbar .st-btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;padding:5px 10px;border-radius:6px;font-size:12px;cursor:pointer;white-space:nowrap;line-height:1.2;}
+.selection-toolbar .st-btn:hover{background:rgba(255,255,255,.22);}
+.selection-toolbar .st-primary{background:var(--primary);border-color:var(--primary);}
+
+@media(max-width:900px){
+  .home-content,.folder-content{padding:20px;}
+  .reader-content{padding:20px;}
+  #ai-panel{width:100vw;right:-100vw;}
+  .topbar{padding:0 18px;}
+  .reader-toolbar{padding:0 16px;gap:10px;}
+  .pdf-zoom-bar{flex-wrap:wrap;}
+}
+
+/* 触屏设备（无 hover）：hover 效果改为始终可见的操作 */
+@media (hover:none) and (pointer:coarse){
+  .doc-actions,.folder-actions{opacity:1;}
+  .toc-item-actions{display:inline-flex;}
+  .btn:hover,.btn-primary:hover,.btn-secondary:hover,.doc-card:hover,.folder-card:hover,.btn-icon:hover{transform:none;box-shadow:none;}
+  .pdf-zoom-bar button{width:38px;height:38px;}
+  .mode-btn{padding:8px 14px;}
+}
+
+/* 移动端窄屏（360-430px 主流安卓） */
+@media(max-width:640px){
+  .topbar{padding:0 10px;height:56px;gap:8px;}
+  .topbar-title{font-size:16px;}
+  .topbar .btn{padding:6px 10px;font-size:13px;gap:4px;}
+  .topbar .btn-icon{width:32px;height:32px;}
+  .home-content{padding:14px;}
+  .home-header h1{font-size:24px;}
+  .folder-content{padding:12px 14px;}
+  .doc-card{padding:12px 12px;gap:10px;}
+  .doc-actions button{padding:5px 8px;}
+  .reader-main{margin:0;border-radius:0;border-left:none;}
+  .reader-toolbar{padding:0 10px;height:52px;gap:8px;overflow-x:auto;}
+  .reader-toolbar .toc-toggle-btn{flex-shrink:0;}
+  #progress-text{display:none;}
+  .mode-btn{padding:6px 10px;font-size:12px;}
+  .reader-content{padding:14px;}
+  .reader-content.pdf-original{padding:8px;}
+  .pdf-zoom-bar{position:static;flex-wrap:wrap;justify-content:center;gap:8px;padding:6px 8px;border-radius:16px;}
+  .pdf-zoom-bar button{width:34px;height:34px;}
+  .intensive-text{font-size:20px;}
+  .paragraph{padding:12px 12px;font-size:15px;}
+  /* 生词篮窄屏默认折叠（JS 兜底）；展开时以抽屉覆盖阅读区，不挤压正文 */
+  .buffer-panel{position:absolute;left:0;top:0;bottom:0;z-index:700;width:min(300px,82vw);box-shadow:8px 0 24px rgba(0,0,0,.12);}
+  .buffer-panel.collapsed{width:36px;min-width:36px;}
+  .buffer-panel.collapsed .buffer-header{padding:12px 6px;}
+  /* 目录面板窄屏全宽 */
+  .toc-panel{left:8px;right:8px;width:auto;max-height:68vh;}
+  /* 弹窗与单词本 */
+  .modal{padding:16px;width:94vw;max-width:94vw;}
+  .modal-lg{width:100vw;max-width:100vw;max-height:100vh;border-radius:0;padding:14px;}
+  .wm-toolbar{gap:6px;}
+  .wm-search{min-width:100%;}
+  .wm-table-wrap{font-size:12px;}
+  /* AI 面板与悬浮球 */
+  #ai-orb{bottom:14px;right:14px;width:48px;height:48px;}
+  .ai-panel-header{padding:14px 16px;}
+  .ai-messages{padding:12px;}
+  .hover-tip{max-width:calc(100vw - 20px);}
+  #phrase-toolbar{max-width:calc(100vw - 20px);white-space:normal;}
+  /* 生词篮内部按钮触屏可点 */
+  .buffer-actions button{padding:5px 10px;}
+  .buffer-toolbar .btn{font-size:12px;}
+}
+@media(max-width:480px){
+  .selection-toolbar .st-btn{padding:5px 8px;font-size:11px;}
+}

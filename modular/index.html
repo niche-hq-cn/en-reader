@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>英语学习阅读器 EnglishReader</title>
+<script src="libs/mammoth.browser.min.js"></script>
+<script src="libs/pdf.min.js"></script>
+<script src="js/00-pdf-lib.js"></script>
+<link rel="stylesheet" href="css/01-base.css">
+<link rel="stylesheet" href="css/02-components.css">
+<link rel="stylesheet" href="css/03-home-folder.css">
+<link rel="stylesheet" href="css/04-reader.css">
+<link rel="stylesheet" href="css/05-pdf-original.css">
+<link rel="stylesheet" href="css/06-reading-modes.css">
+<link rel="stylesheet" href="css/07-popups.css">
+<link rel="stylesheet" href="css/08-ai.css">
+<link rel="stylesheet" href="css/09-fold-settings.css">
+<link rel="stylesheet" href="css/10-responsive.css">
+<link rel="stylesheet" href="css/11-translate-panel.css">
+<link rel="stylesheet" href="css/12-wordroot.css">
+<link rel="stylesheet" href="css/13-ocr.css">
+</head>
+<body>
+
+<!-- ========== 首页视图 ========== -->
+<div id="view-home" class="view active">
+  <div class="topbar">
+    <div class="topbar-title">📚 英语学习阅读器</div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn" onclick="WordManager.open()">📖 单词本</button>
+      <button class="btn" id="home-rootlib-btn" onclick="RootLibView.open()" title="查看/编辑学习词根词缀库（点词解析与复习体系共用同一套）">🌱 词根词缀库</button>
+      <button class="btn" onclick="Router.go('review')" title="按来源文件与录入时间分批复习">🗂 复习体系</button>
+      <button class="btn" onclick="SettingsView.open()">⚙️ 设置</button>
+      <button class="btn btn-primary" onclick="HomeView.newFolder()">+ 新建文件夹</button>
+    </div>
+  </div>
+  <div class="home-content">
+    <div class="home-header">
+      <div>
+        <h1>我的书架</h1>
+        <p>导入英文文档，逐句精读，查词翻译，收藏生词，提升英语阅读能力</p>
+      </div>
+    </div>
+    <div id="folder-grid" class="folder-grid"></div>
+    <div id="home-empty" class="empty-state" style="display:none;">
+      <div class="icon">📁</div>
+      <h3>还没有文件夹</h3>
+      <p>点击右上角「新建文件夹」开始管理你的英文资料</p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 文件夹视图 ========== -->
+<div id="view-folder" class="view">
+  <div class="topbar">
+    <button class="btn-icon" onclick="Router.go('home')" title="返回">←</button>
+    <div class="topbar-title" id="folder-view-title">文件夹</div>
+    <button class="btn btn-primary" id="import-doc-btn" onclick="FolderView.importDoc()">📄 导入文件</button>
+  </div>
+  <div class="folder-content">
+    <div id="doc-list" class="doc-list"></div>
+    <div id="folder-empty" class="empty-state" style="display:none;">
+      <div class="icon">📄</div>
+      <h3>文件夹内还没有内容</h3>
+      <p>点击右上角「导入文件」上传 PDF / docx / txt / HTML 文件</p>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 复习体系视图 ========== -->
+<!-- 分组口径：先按「词汇来源文件」分文件，再在文件内按「录入时间」排序，相邻间隔 ≤2h 归同批 -->
+<div id="view-review" class="view">
+  <div class="topbar">
+    <button class="btn-icon" onclick="Router.go('home')" title="返回">←</button>
+    <div class="topbar-title">🗂 复习体系</div>
+    <input type="text" class="rv-search" id="rv-search" placeholder="检索单词 / 释义 / 语境 / 词根（跨全部批次）" oninput="ReviewSystem.onSearch(this.value)">
+    <span class="rv-stat" id="rv-stat"></span>
+    <button class="btn" onclick="ReviewSystem.rescan()" title="重新扫描词汇库并按时间规则分批">↻ 重新扫描</button>
+  </div>
+  <div class="rv-body">
+    <aside class="rv-side">
+      <div class="rv-side-head"><span>批次列表</span><span id="rv-side-sub" style="font-weight:400;"></span></div>
+      <div class="rv-batch-list" id="rv-batch-list"></div>
+    </aside>
+    <section class="rv-main">
+      <div class="rv-main-head" id="rv-main-head"></div>
+      <div class="rv-table-wrap" id="rv-table-wrap"></div>
+    </section>
+  </div>
+</div>
+
+<!-- ========== 阅读视图 ========== -->
+<div id="view-reader" class="view reader-view" style="position:relative;">
+  <!-- 左侧：生词篮缓冲区 -->
+  <div class="buffer-panel" id="buffer-panel">
+    <div class="buffer-header">
+      <button class="collapse-btn" id="buffer-collapse-btn" onclick="BufferView.toggleCollapse()" title="折叠">◀</button>
+      <h3>🧺 生词篮 <span class="buffer-count" id="buffer-count">0</span></h3>
+      <button class="btn-icon" onclick="BufferView.clearAll()" title="清空">🗑</button>
+    </div>
+    <div class="buffer-content">
+      <div class="buffer-tip">点击文中单词加入篮子<br>后台自动翻译，不打断阅读</div>
+      <div id="buffer-list" class="buffer-list"></div>
+      <div class="buffer-toolbar">
+        <button class="btn" onclick="BufferView.translateAll()" id="buffer-translate-btn">翻译全部</button>
+        <button class="btn btn-primary" onclick="BufferView.saveAllToNotes()" id="buffer-save-btn">全部收藏</button>
+        <button class="btn btn-secondary" onclick="WordManager.open()" title="管理已收藏单词：排序 / 搜索 / 删除 / 导出打印" id="buffer-wm-btn">📖 单词本</button>
+      </div>
+    </div>
+  </div>
+  <!-- 中间：阅读主区 -->
+  <div class="reader-main" style="position:relative;">
+    <div class="topbar">
+      <button class="btn-icon" onclick="Router.go('folder')" title="返回">←</button>
+      <div class="topbar-title" id="reader-view-title">阅读</div>
+    </div>
+    <div class="reader-toolbar">
+      <div class="mode-switch">
+        <button class="mode-btn active" data-mode="intensive" onclick="ReaderView.setMode('intensive')">精读模式</button>
+        <button class="mode-btn" data-mode="skim" onclick="ReaderView.setMode('skim')">泛读模式</button>
+      </div>
+      <button class="toc-toggle-btn" id="toc-toggle" onclick="ReaderView.toggleToc()" title="文档目录">目录</button>
+      <button class="toc-toggle-btn" id="reader-rootlib-btn" onclick="RootLibView.open()" title="查看/编辑学习词根词缀库">🌱 词根库</button>
+      <div style="flex:1;"></div>
+      <span id="progress-text" style="font-size:13px;color:var(--text-3);"></span>
+    </div>
+    <div id="toc-panel" class="toc-panel" style="display:none;"></div>
+    <div id="reader-content" class="reader-content intensive" style="position:relative;"></div>
+  </div><!-- /reader-main -->
+</div><!-- /view-reader -->
+
+<!-- 悬浮入口球：点击打开「自由翻译」悬浮窗（可拖动） -->
+<div id="ai-orb" onclick="FreeTrans.toggle()" title="自由翻译（可拖动）">
+  <div class="pulse-ring"></div>
+  <div class="pulse-ring"></div>
+  <div class="pulse-ring"></div>
+  <span style="position:relative;z-index:1;">✨</span>
+</div>
+
+<!-- AI聊天面板 -->
+<div id="ai-panel">
+  <div class="ai-panel-header">
+    <div class="ai-avatar">✨</div>
+    <div style="flex:1;">
+      <div class="ai-panel-title">AI助手</div>
+      <div class="ai-panel-status" id="ai-panel-status"><span style="width:6px;height:6px;border-radius:50%;background:currentColor;"></span>离线模式</div>
+    </div>
+    <button class="ai-panel-close" onclick="AIChatPanel.close()">✕</button>
+  </div>
+  <div class="ai-messages" id="ai-messages"></div>
+  <div class="ai-quick-actions">
+    <button class="ai-quick-btn" onclick="AIChatPanel.quickAction('explain')">📖 解释选中文本</button>
+    <button class="ai-quick-btn" onclick="AIChatPanel.quickAction('translate')">🌐 翻译选中文本</button>
+    <button class="ai-quick-btn" onclick="AIChatPanel.quickAction('summarize')">📋 总结全文</button>
+  </div>
+  <div class="ai-input-area">
+    <textarea id="ai-input" rows="1" placeholder="输入问题，回车发送..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();AIChatPanel.send();}"></textarea>
+    <button class="ai-send-btn" onclick="AIChatPanel.send()" id="ai-send-btn">➤</button>
+  </div>
+</div>
+
+<!-- 自由翻译悬浮窗（可拖动 / 可关闭 / 支持单词与长句） -->
+<div id="ft-window" class="ft-window" aria-hidden="true">
+  <div class="ft-head" id="ft-head">
+    <span class="ft-title">🌐 自由翻译</span>
+    <div class="ft-head-btns">
+      <button class="ft-hbtn" id="ft-ai-btn" title="打开 AI 助手">✨</button>
+      <button class="ft-hbtn" id="ft-min-btn" title="最小化（收回标题条，可再展开）">—</button>
+      <button class="ft-hbtn" id="ft-close-btn" title="关闭（回到悬浮球）">✕</button>
+    </div>
+  </div>
+  <div class="ft-body">
+    <textarea id="ft-input" class="ft-input" rows="3" placeholder="输入中文或英文单词/整句，回车翻译（Shift+回车换行）"></textarea>
+    <!-- 翻译方向：默认自动识别，可手动锁定中译英 / 英译中（P0 新增） -->
+    <div class="ft-dir" id="ft-dir">
+      <span class="ft-dir-now" id="ft-dir-now">英 → 中</span>
+      <span class="ft-dir-auto" id="ft-dir-hint">自动识别</span>
+      <div class="ft-dir-seg" role="group" aria-label="翻译方向">
+        <button type="button" class="ft-dir-btn on" id="ft-dir-auto-btn" data-dir="auto" onclick="FreeTrans.setDir('auto')" title="按输入内容自动判定方向">自动</button>
+        <button type="button" class="ft-dir-btn" id="ft-dir-zh-btn" data-dir="zh&gt;en" onclick="FreeTrans.setDir('zh>en')" title="固定按中译英处理">中译英</button>
+        <button type="button" class="ft-dir-btn" id="ft-dir-en-btn" data-dir="en&gt;zh" onclick="FreeTrans.setDir('en>zh')" title="固定按英译中处理">英译中</button>
+      </div>
+    </div>
+    <div class="ft-actions">
+      <button class="ft-btn primary" id="ft-go">翻译</button>
+      <button class="ft-btn" id="ft-clear">清空</button>
+      <button class="ft-btn" id="ft-copy" disabled>复制译文</button>
+      <span class="ft-tip" id="ft-tip"></span>
+    </div>
+    <!-- 离线引擎一行状态：未启动 / 加载中 / 已就绪，可手动重试探测与开关 -->
+    <div class="ft-eng" id="ft-eng">
+      <span class="ft-eng-dot off" id="ft-eng-dot"></span>
+      <span class="ft-eng-text" id="ft-eng-text">离线引擎：未探测</span>
+      <button class="ft-eng-btn" id="ft-eng-retry" onclick="OfflineMT.probe()" title="重新探测 http://127.0.0.1:8790">重试</button>
+      <label class="ft-eng-switch" title="关闭后不再探测本地引擎，也不做离线兜底">
+        <input type="checkbox" id="ft-eng-toggle" checked onchange="OfflineMT.toggle(this.checked)" />启用
+      </label>
+    </div>
+    <div class="ft-result" id="ft-result">
+      <div class="ft-empty">译文将显示在这里</div>
+    </div>
+  </div>
+</div>
+
+<!-- 右键菜单 -->
+<div class="context-menu" id="context-menu">
+  <div class="context-menu-item" onclick="AIChatPanel.explainContextMenu()">🤖 AI解释</div>
+  <div class="context-menu-item" onclick="AIChatPanel.translateContextMenu()">🌐 翻译</div>
+  <div class="context-menu-divider" style="height:1px;background:var(--border-light);margin:4px 8px;"></div>
+  <div class="context-menu-item" onclick="ReaderView.startIntensiveFromHere()" style="color:#4f6df5;">🎯 从此处开始精读</div>
+</div>
+
+<!-- ========== 弹窗 ========== -->
+<div id="modal-overlay" class="modal-overlay">
+  <div id="modal-box" class="modal"></div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<!-- v29 OCR 自动补扫队列条（启动自检/导入自动识别时显示） -->
+<div id="ocr-queue-bar" class="hidden"></div>
+
+<!-- 隐藏文件输入 -->
+<input type="file" id="file-input" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;border:0;" title="选择要导入的文档">
+
+<script src="js/00-pdf-lib.js"></script>
+<script src="js/01-data-constants.js"></script>
+<script src="js/02-fstore.js"></script>
+<script src="js/03-db.js"></script>
+<script src="js/04-ai-providers.js"></script>
+<script src="js/05-router.js"></script>
+<script src="js/06-home-view.js"></script>
+<script src="js/07-folder-view.js"></script>
+<script src="js/08-grammar-analyzer.js"></script>
+<script src="js/09-parser.js"></script>
+<script src="js/10-local-dict.js"></script>
+<script src="js/11-offline-mt.js"></script>
+<script src="js/12-online-mt.js"></script>
+<script src="js/13-translator.js"></script>
+<script src="js/14-root-lexicon.js"></script>
+<script src="js/15-root-edit.js"></script>
+<script src="js/16-root-lib-view.js"></script>
+<script src="js/17-trans-dual.js"></script>
+<script src="js/18-reader-view.js"></script>
+<script src="js/19-buffer-view.js"></script>
+<script src="js/20-word-manager.js"></script>
+<script src="js/21-review-system.js"></script>
+<script src="js/22-modal.js"></script>
+<script src="js/23-free-trans.js"></script>
+<script src="js/24-toast.js"></script>
+<script src="js/25-ai-chat-panel.js"></script>
+<script src="js/26-ocr-cache-backup.js"></script>
+<script src="js/27-ocr-auto.js"></script>
+<script src="js/28-settings-view.js"></script>
+<script src="js/29-app-init.js"></script>
+</body>
+</html>

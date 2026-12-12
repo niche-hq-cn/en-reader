@@ -1,0 +1,117 @@
+/* [split] 源 index.html:288-403 | 精读模式 / 语法分析 / 泛读模式 / 单词气泡 / 释义浮层 / 内联翻译 / 滚动条 */
+/* 精读模式 */
+.intensive-box{max-width:720px;width:100%;text-align:center;padding:24px 0;}
+.intensive-text{font-size:24px;line-height:2;color:var(--text);margin:28px 0;min-height:70px;letter-spacing:-0.3px;font-weight:400;}
+.intensive-text.highlight{background:var(--primary-light);padding:16px 24px;border-radius:var(--radius);border-left:4px solid var(--primary);}
+.intensive-nav{display:flex;justify-content:space-between;align-items:center;margin-top:28px;padding-top:20px;border-top:1px solid var(--border-light);}
+.intensive-counter{font-size:13px;color:var(--text-3);}
+
+/* ===== 精读模式语法分析可视化 ===== */
+.intensive-grammar{margin-top:20px;text-align:left;}
+.grammar-panel{background:linear-gradient(135deg,#faf8ff,#f3eeff);border:1px solid #d4c5f9;border-radius:12px;padding:16px 18px;position:relative;overflow:visible;}
+.grammar-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:10px;border-bottom:1px dashed #d4c5f9;}
+.grammar-title{font-size:14px;font-weight:700;color:#5b3a8c;display:flex;align-items:center;gap:6px;}
+.grammar-close{background:transparent;border:none;color:#9ca3af;cursor:pointer;font-size:16px;padding:2px 6px;border-radius:4px;transition:all .2s;}
+.grammar-close:hover{background:#fee2e2;color:#ef4444;}
+.grammar-structure{background:rgba(255,255,255,.6);border-radius:8px;padding:10px 12px;margin-bottom:14px;display:flex;flex-direction:column;gap:6px;}
+.grammar-row{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.6;}
+.grammar-key{flex-shrink:0;min-width:60px;color:#6b4c9a;font-weight:600;background:#f3eeff;padding:1px 8px;border-radius:4px;font-size:12px;}
+.grammar-val{color:#374151;flex:1;}
+.grammar-tree{font-size:17px;line-height:2.4;letter-spacing:0.2px;color:#1f2937;padding:12px 8px;background:#fff;border-radius:8px;border:1px solid #ede9fe;margin-bottom:12px;}
+.gram-comp{display:inline;position:relative;cursor:help;transition:background .15s;border-radius:3px;padding:1px 0;}
+.gram-comp:hover{background:color-mix(in srgb, var(--gc) 12%, transparent);}
+.gram-bracket{color:var(--gc);font-weight:700;font-size:0.92em;opacity:0.85;}
+.gram-label{font-size:10px;font-weight:700;vertical-align:super;line-height:0;padding:0 2px;letter-spacing:0.3px;opacity:0.9;text-transform:uppercase;}
+.gram-text{color:#1f2937;}
+.gram-connector{color:#6b7280;}
+.gram-head-word{font-weight:700;border-bottom:2px solid var(--gc);background:color-mix(in srgb, var(--gc) 15%, transparent);padding:0 1px;border-radius:2px;}
+.gram-head-label{font-size:9px;font-weight:600;vertical-align:super;line-height:0;padding:0 2px;opacity:0.75;margin-left:-2px;}
+.gram-comp:hover .gram-bracket,
+.gram-comp:hover .gram-label{opacity:1;}
+.gram-comp:hover .gram-text{background:color-mix(in srgb, var(--gc) 10%, transparent);}
+.grammar-tip{background:linear-gradient(90deg,#fef3c7,#fde68a);border-left:3px solid #f59e0b;padding:8px 12px;border-radius:0 6px 6px 0;font-size:13px;color:#78350f;margin-bottom:10px;line-height:1.6;}
+.grammar-legend{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;border-top:1px dashed #d4c5f9;}
+.legend-item{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:#6b7280;background:#fff;padding:2px 8px;border-radius:10px;border:1px solid #e5e7eb;}
+.legend-item i{width:8px;height:8px;border-radius:50%;display:inline-block;}
+.grammar-sentence-trans{font-size:12.5px;color:#9ca3af;line-height:1.65;padding:8px 10px;margin:8px 8px 4px;background:#fafafa;border-radius:4px;border-top:1px dashed #e5e7eb;display:flex;gap:6px;align-items:flex-start;}
+.grammar-sentence-trans .gst-label{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:18px;height:18px;font-size:10px;color:#fff;background:#9ca3af;border-radius:3px;margin-top:1px;}
+.grammar-loading{padding:16px;text-align:center;color:#6b4c9a;font-size:14px;background:#f3eeff;border-radius:8px;animation:grammar-pulse 1.2s ease-in-out infinite;}
+@keyframes grammar-pulse{0%,100%{opacity:0.6;}50%{opacity:1;}}
+.grammar-error{padding:12px;text-align:center;color:#ef4444;font-size:13px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;}
+
+/* ===== 泛读模式 ===== */
+.skim-content{max-width:850px;margin:0 auto;}
+
+/* HTML 文档内容样式 */
+.html-content{max-width:100%;overflow-x:auto;padding:16px 20px;line-height:1.8;color:var(--text);}
+.html-content img{max-width:100%;height:auto;border-radius:4px;}
+.html-content table{max-width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;}
+.html-content table,.html-content th,.html-content td{border:1px solid var(--border,#d0d5dd);padding:8px 12px;}
+.html-content th{background:var(--bg-2,#f0f2f5);font-weight:600;}
+.html-content pre{background:var(--surface-2,#f5f7fa);padding:12px 16px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.5;}
+.html-content code{background:var(--surface-2,#f5f7fa);padding:2px 6px;border-radius:3px;font-size:.9em;}
+.html-content blockquote{border-left:4px solid var(--primary,#4a90d9);padding:8px 16px;margin:12px 0;background:var(--bg-2,#f5f7fa);border-radius:0 4px 4px 0;}
+.html-content a{color:var(--primary,#4a90d9);text-decoration:underline;}
+.html-content h1,.html-content h2,.html-content h3,.html-content h4,.html-content h5,.html-content h6{margin:16px 0 8px;color:var(--text);line-height:1.4;}
+.html-content ul,.html-content ol{padding-left:24px;margin:8px 0;}
+.html-content p{margin:8px 0;}
+.html-content .word-bubble{cursor:pointer;padding:0 1px;border-radius:2px;transition:all .15s;}
+.html-content .word-bubble:hover{background:var(--hover-bg,rgba(74,144,217,.12));color:var(--primary,#4a90d9);}
+.html-content .word-bubble.saved{text-decoration:underline;text-decoration-color:var(--success,#52c41a);text-underline-offset:3px;text-decoration-thickness:2px;}
+.html-content .word-bubble.saved-first{text-decoration-color:var(--warning,#f59e0b);text-decoration-thickness:4px;background:rgba(245,158,11,.08);}
+.paragraph{margin-bottom:24px;line-height:2;font-size:16px;color:var(--text);padding:16px 20px;border-radius:var(--radius);transition:all .2s;}
+.paragraph:hover{background:var(--surface-3);}
+
+/* 单词气泡 */
+.word-bubble{display:inline;padding:3px 6px;border-radius:6px;cursor:pointer;transition:all .2s;margin:0 2px;}
+.word-bubble:hover{background:var(--primary-light);box-shadow:0 1px 4px rgba(79,109,245,.15);}
+.word-bubble.saved{border-bottom:2px dotted var(--success);background:rgba(16,185,129,.08);}
+/* 全局首次收藏位置：深色实线下划线区分 */
+.word-bubble.saved-first{border-bottom:3px solid var(--warning,#f59e0b);background:rgba(245,158,11,.10);}
+/* 词组/句子已收藏：直线标记 */
+.word-bubble.phrase-saved{border-bottom:2px solid #2196f3;background:rgba(33,150,243,.08);border-radius:6px;}
+.sentence-box.has-phrase-saved{border-left:3px solid #2196f3;background:rgba(33,150,243,.04);padding-left:12px;border-radius:0 8px 8px 0;}
+/* 泛读模式词组标记 */
+.read-para .phrase-mark{border-bottom:2px solid #2196f3;background:rgba(33,150,243,.08);cursor:pointer;border-radius:3px;padding:0 2px;}
+.read-para .phrase-mark:hover{background:rgba(33,150,243,.18);}
+.word-bubble.selected{background:#fffbeb;border:1px solid #f59e0b;border-radius:6px;}
+/* v31 双击快捷收藏：翻译+写库期间的过渡态 */
+.word-bubble.qs-busy{background:rgba(16,185,129,.16);box-shadow:0 0 0 1px rgba(16,185,129,.35);cursor:progress;}
+.word-bubble.translating{opacity:.5;}
+.word-tooltip{position:absolute;background:var(--surface);color:var(--text);padding:10px 14px;border-radius:var(--radius);font-size:13px;z-index:1000;pointer-events:none;max-width:320px;box-shadow:var(--shadow-lg);border:1px solid var(--border);}
+.word-tooltip .tt-word{font-weight:600;margin-bottom:4px;color:var(--primary);font-size:14px;}
+.word-tooltip .tt-trans{color:var(--text);font-size:13px;}
+/* ===== 悬浮释义浮层（已收藏/已注释单词 hover 显示中文释义） ===== */
+.hover-tip{position:fixed;background:var(--surface);color:var(--text);padding:8px 12px;border-radius:var(--radius);font-size:13px;line-height:1.5;z-index:2147483000;pointer-events:none;max-width:340px;box-shadow:var(--shadow-lg);border:1px solid var(--border-dark);display:none;}
+.hover-tip .ht-word{font-weight:700;color:var(--primary);font-size:14px;margin-bottom:2px;letter-spacing:.2px;}
+.hover-tip .ht-word::before{content:'📖 ';font-size:12px;}
+.hover-tip .ht-trans{color:var(--text);font-size:13px;word-break:break-word;}
+.hover-tip .ht-trans::before{content:'释义：';color:var(--text-3);font-size:12px;}
+.hover-tip .ht-tag{display:inline-block;margin-top:5px;font-size:11px;color:var(--success);background:var(--success-light);border-radius:10px;padding:1px 8px;}
+.hover-tip::before{content:'';position:absolute;left:50%;top:-6px;margin-left:-6px;border:6px solid transparent;border-bottom-color:var(--surface);border-top:0;}
+.hover-tip.flip::before{top:auto;bottom:-6px;border-bottom-color:transparent;border-top:6px solid var(--surface);}
+/* 正在显示释义浮层的单词：轻量高亮提示 */
+.word-bubble.tip-on{background:rgba(16,185,129,.16);box-shadow:0 0 0 1px rgba(16,185,129,.35);border-radius:4px;}
+
+/* 精读内联翻译面板 */
+.intensive-translations{margin-top:12px;padding:12px 16px;background:var(--surface-2,#f5f7fa);border-radius:8px;border-left:3px solid var(--primary,#4a90d9);text-align:left;max-height:300px;overflow-y:auto;}
+.int-trans-panel{display:flex;flex-wrap:wrap;gap:4px 16px;}
+.int-trans-item{display:inline-flex;align-items:baseline;gap:6px;font-size:13px;line-height:1.8;padding:2px 0;}
+.int-trans-word{font-weight:700;color:var(--primary,#4a90d9);font-size:14px;}
+.int-trans-arrow{color:var(--text-3,#999);font-size:11px;}
+.int-trans-text{color:var(--text,#333);}
+.int-trans-loading{opacity:.6;font-style:italic;}
+/* 精读内联翻译-句子整句翻译 */
+.int-trans-full{margin-top:8px;padding-top:8px;border-top:1px dashed var(--border,#d0d5dd);font-size:13px;line-height:1.6;color:var(--text-2,#666);}
+.int-trans-full-label{font-weight:600;color:var(--text,#333);margin-right:6px;}
+/* 详情跳转按钮 */
+.jump-original-btn{font-size:12px;padding:4px 10px;background:var(--primary,#4a90d9);color:#fff;border:none;border-radius:4px;cursor:pointer;}
+
+/* 自定义滚动条 - 生词篮 */
+.buffer-list::-webkit-scrollbar{width:6px;}
+.buffer-list::-webkit-scrollbar-track{background:transparent;}
+.buffer-list::-webkit-scrollbar-thumb{background:var(--border,#d0d5dd);border-radius:3px;min-height:30px;}
+.buffer-list::-webkit-scrollbar-thumb:hover{background:var(--text-3,#999);}
+/* Firefox 滚动条 */
+.buffer-list{scrollbar-width:thin;scrollbar-color:var(--border,#d0d5dd) transparent;}
+

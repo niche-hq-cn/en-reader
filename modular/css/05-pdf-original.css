@@ -1,0 +1,73 @@
+/* [split] 源 index.html:216-287 | PDF 原版视图（含目录页码重命名、扫描件提示、PDF/OCR 文本层） */
+/* 目录页码重命名（PDF原版视图） */
+.toc-panel h4{display:flex;align-items:center;justify-content:space-between;}
+.toc-clear-all{border:none;background:var(--surface-2);color:var(--text-3);font-size:11px;padding:2px 8px;border-radius:10px;cursor:pointer;margin-left:8px;flex-shrink:0;}
+.toc-clear-all:hover{color:var(--danger,#e05c5c);background:rgba(224,92,92,.12);}
+.toc-page-item{display:flex;align-items:center;min-width:0;}
+.toc-page-item .toc-item{flex:1;min-width:0;width:auto;}
+.toc-page-item .toc-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;max-width:180px;vertical-align:bottom;}
+.toc-item-actions{display:none;gap:2px;flex-shrink:0;margin-left:4px;}
+.toc-page-item:hover .toc-item-actions{display:inline-flex;}
+.toc-rename-btn,.toc-reset-btn{width:20px;height:20px;border:none;border-radius:4px;background:var(--surface-2);color:var(--text-3);font-size:11px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;}
+.toc-rename-btn:hover{color:var(--primary);background:var(--primary-light);}
+.toc-reset-btn:hover{color:var(--danger,#e05c5c);background:rgba(224,92,92,.12);}
+.toc-empty{color:var(--text-3);font-size:12px;padding:10px;text-align:center;}
+.reader-content{flex:1;overflow-y:auto;padding:40px 56px;background:var(--surface);}
+.reader-content.intensive{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;max-width:850px;margin:0 auto;}
+
+/* PDF原版视图 */
+.reader-content.pdf-original{padding:20px;background:#f5f5f5;}
+.pdf-original-container{display:flex;flex-direction:column;align-items:center;gap:16px;padding-bottom:40px;}
+.pdf-page-wrapper{background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.12);border-radius:4px;overflow:hidden;}
+.pdf-page-wrapper canvas{display:block;}
+/* 扫描件/混合文档：无文本层提示（顶部提示条 + 页内角标 + 文本视图空状态） */
+.pdf-ocr-notice{display:flex;align-items:flex-start;gap:10px;width:100%;max-width:860px;padding:10px 14px;margin-bottom:4px;border-radius:10px;font-size:13px;line-height:1.6;border:1px solid #F5D9A8;background:#FFF8EC;color:#8A5A12;}
+.pdf-ocr-notice-mixed{border-color:#CFE0F5;background:#F2F7FE;color:#2C5177;}
+.pdf-ocr-notice-tag{flex:none;padding:1px 8px;border-radius:999px;background:#F0B459;color:#fff;font-size:12px;font-weight:600;}
+.pdf-ocr-notice-mixed .pdf-ocr-notice-tag{background:#5B8FD6;}
+.pdf-ocr-notice-text{flex:1;}
+/* 缓存持久化风险告知：已 OCR 但浏览器未授予 persist 时的低调补充说明（不抢正文注意力） */
+.pdf-ocr-notice-risk{flex:none;align-self:center;font-size:12px;color:#9A6B1E;opacity:.85;}
+.pdf-ocr-notice-mixed .pdf-ocr-notice-risk{color:#3F6491;}
+.pdf-page-wrapper{position:relative;}
+.pdf-page-wrapper.pdf-page-no-text{outline:1px dashed #E3C48C;outline-offset:-1px;}
+.pdf-page-no-text-badge{position:absolute;top:8px;right:8px;z-index:3;padding:3px 10px;border-radius:999px;background:rgba(240,180,89,.92);color:#fff;font-size:12px;font-weight:600;pointer-events:none;box-shadow:0 1px 6px rgba(0,0,0,.15);}
+/* 角标点击可触发 OCR：需要接收指针事件（其余无文本角标仍为纯展示） */
+.pdf-page-no-text-badge.pdf-ocr-badge,.pdf-page-no-text .pdf-page-no-text-badge{pointer-events:auto;cursor:pointer;border:none;}
+.pdf-page-no-text-badge.pdf-ocr-badge:hover{filter:brightness(.95);}
+.pdf-scanned-empty{max-width:560px;margin:0 auto;text-align:center;line-height:1.9;}
+.pdf-scanned-empty p{margin:6px 0;font-size:14px;color:var(--text-2);}
+.pdf-scanned-empty p strong{font-size:16px;color:var(--text);}
+.pdf-scanned-empty-action{margin-top:16px;}
+.pdf-view-toggle .mode-btn[data-view="text"].disabled-view{opacity:.55;}
+.pdf-zoom-bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:8px 16px;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-radius:24px;margin-bottom:16px;box-shadow:0 2px 12px rgba(0,0,0,.08);}
+.pdf-zoom-bar button{width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:var(--surface);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.pdf-zoom-bar button:hover{background:var(--primary-light);border-color:var(--primary);color:var(--primary);}
+.pdf-zoom-level{font-size:13px;font-weight:600;color:var(--text);min-width:60px;text-align:center;}
+.pdf-page-indicator{font-size:12px;color:var(--text-3);cursor:pointer;user-select:none;} .pdf-page-cur{font-weight:700;color:var(--primary);} .pdf-page-cur:hover{text-decoration:underline;} .pdf-page-printed{margin-left:8px;font-size:11px;color:var(--text-3);} .pdf-page-printed.hidden{display:none;} .pdf-page-input{width:44px;border:1px solid var(--primary);border-radius:6px;padding:2px 6px;font-size:12px;text-align:center;outline:none;background:var(--surface);color:var(--text);box-sizing:border-box;}
+.pdf-view-toggle{display:flex;gap:3px;background:var(--surface-2);border-radius:var(--radius-sm);padding:3px;margin-left:auto;}
+.pdf-view-toggle .mode-btn{padding:5px 12px;font-size:12px;border-radius:4px;cursor:pointer;border:none;background:transparent;color:var(--text-3);transition:all .15s;}
+.pdf-view-toggle .mode-btn.active{background:var(--primary);color:#fff;}
+.pdf-view-toggle .mode-btn:hover:not(.active){background:var(--surface);}
+
+/* PDF原版视图文本层（叠加在Canvas上实现单词交互） */
+.pdf-page-wrapper{position:relative;}
+.pdf-text-layer{position:absolute;left:0;top:0;overflow:hidden;line-height:1;pointer-events:none;z-index:2;transform-origin:0 0;-webkit-text-size-adjust:none;text-size-adjust:none;}
+.pdf-text-layer span[role="presentation"]{position:absolute;color:transparent;white-space:pre;transform-origin:0 0;cursor:pointer;user-select:none;}
+.pdf-text-layer .pdf-word-bubble{display:inline;padding:0;margin:0;border-radius:2px;transition:background .15s,box-shadow .15s;color:transparent;cursor:pointer;pointer-events:auto;}
+.pdf-text-layer .pdf-word-bubble:hover{background:rgba(79,109,245,.22);box-shadow:0 0 0 1px rgba(79,109,245,.4);color:transparent;}
+.pdf-text-layer .pdf-word-bubble.saved{border-bottom:2px solid var(--success,#10b981);background:transparent;}
+.pdf-text-layer .pdf-word-bubble.saved-first{border-bottom:3px solid var(--warning,#f59e0b);background:rgba(245,158,11,.10);}
+.pdf-text-layer .pdf-word-bubble.saved:hover{background:rgba(16,185,129,.18);}
+.pdf-text-layer .pdf-word-bubble.saved-first:hover{background:rgba(245,158,11,.22);}
+.pdf-text-layer .pdf-word-bubble.phrase-selected{background:rgba(245,158,11,.28);box-shadow:0 0 0 1px rgba(245,158,11,.5);}
+/* OCR 文本层（扫描页反填）：行与词框均为绝对定位，坐标由本地 OCR 服务像素框换算而来 */
+.ocr-text-layer .ocr-line{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none;}
+.ocr-text-layer .pdf-word-bubble.ocr-word{position:absolute;display:block;white-space:pre;overflow:visible;color:transparent;transform:none;border-bottom-width:2px;border-bottom-style:solid;border-bottom-color:transparent;line-height:1;}
+.ocr-text-layer .pdf-word-bubble.ocr-word:hover{background:rgba(79,109,245,.22);}
+.ocr-text-layer .pdf-word-bubble.ocr-word.saved{border-bottom-color:var(--success,#10b981);background:transparent;}
+.ocr-text-layer .pdf-word-bubble.ocr-word.saved-first{border-bottom-color:var(--warning,#f59e0b);background:rgba(245,158,11,.10);}
+.pdf-ocr-btn{flex:none;margin-left:auto;padding:4px 12px;border:none;border-radius:999px;background:#F0B459;color:#fff;font-size:12px;font-weight:600;cursor:pointer;transition:filter .15s;}
+.pdf-ocr-btn:hover{filter:brightness(.94);}
+.pdf-ocr-notice-mixed .pdf-ocr-btn{background:#5B8FD6;}
+
