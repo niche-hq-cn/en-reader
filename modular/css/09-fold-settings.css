@@ -1,0 +1,131 @@
+/* [split] 源 index.html:607-736 | 折叠功能 / 设置界面 */
+/* ========== 折叠功能 ========== */
+/* 折叠状态 */
+.buffer-panel.collapsed { width: 40px; min-width: 40px; }
+.buffer-panel.collapsed .buffer-header { justify-content: center; padding: 14px 8px; }
+.buffer-panel.collapsed .buffer-content { display: none; }
+.buffer-panel.collapsed .buffer-header h3 { display: none; }
+.buffer-panel.collapsed .buffer-header .btn-icon { display: none; }
+
+
+/* 折叠按钮 */
+.collapse-btn {
+  width: 24px; height: 24px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  transition: all .2s;
+  flex-shrink: 0;
+}
+.collapse-btn:hover { background: var(--primary-light); }
+.collapse-btn:active { transform: scale(0.95); }
+
+/* ========== 设置界面 ========== */
+.settings-modal {
+  padding: 0;
+  max-width: 520px;
+  margin: 0 auto;
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.settings-modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-light);
+  background: linear-gradient(180deg,var(--surface) 0%,var(--surface-3) 100%);
+}
+.settings-modal h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+.settings-modal-body {
+  padding: 24px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+.settings-section {
+  margin-bottom: 24px;
+  padding: 20px;
+  background: var(--surface-2);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+}
+.settings-section:last-child {
+  margin-bottom: 0;
+}
+.settings-section h4 {
+  margin: 0 0 18px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.settings-section label {
+  display: block;
+  margin: 14px 0 8px 0;
+  font-size: 13px;
+  color: var(--text-2);
+  font-weight: 500;
+}
+.settings-section label:first-child {
+  margin-top: 0;
+}
+.settings-section input[type="text"],
+.settings-section input[type="password"],
+.settings-section input[type="number"],
+.settings-section select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  background: var(--surface);
+  transition: all .2s;
+}
+.settings-section input:focus,
+.settings-section select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+.settings-section input[type="range"] {
+  width: calc(100% - 50px);
+  vertical-align: middle;
+}
+.settings-section input[type="checkbox"] {
+  margin-right: 8px;
+}
+.settings-hint {
+  font-size: 12px;
+  color: var(--text-3);
+  margin-top: 4px;
+}
+.settings-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+#settings-test-result {
+  margin-top: 12px;
+  font-size: 13px;
+}
+.ai-message-actions {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.ai-message-actions .btn-sm {
+  font-size: 12px;
+  padding: 4px 10px;
+}
+

@@ -1,0 +1,102 @@
+/* [split] 源 index.html:1118-1218 | 单词本编辑弹窗 / 词根词缀库管理界面 */
+/* 单词本编辑弹窗：拼写 / 词性 / 释义 / 词根词缀（需求5） */
+.wm-edit-field{ margin-bottom:12px; }
+.wm-edit-field > label{ display:block; font-size:12.5px; color:var(--text-2); margin-bottom:5px; font-weight:600; }
+.wm-edit-field input[type="text"], .wm-edit-field textarea{
+  width:100%; box-sizing:border-box; border:1px solid var(--border,#e5e7eb); border-radius:8px;
+  padding:8px 10px; font-size:13px; font-family:inherit; line-height:1.6; color:var(--text-1); background:#fff;
+}
+.wm-edit-field input[type="text"]:focus, .wm-edit-field textarea:focus{
+  outline:none; border-color:var(--primary,#4f6df5); box-shadow:0 0 0 3px rgba(79,109,245,.12);
+}
+.wm-edit-field textarea{ min-height:96px; resize:vertical; }
+.wm-edit-hint{ font-weight:400; color:var(--text-3); font-size:11.5px; }
+.wm-pos-chips{ display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+.wm-pos-chip{
+  border:1px solid var(--border,#e5e7eb); background:#fff; color:var(--text-2); border-radius:7px;
+  font-size:12px; padding:3px 9px; cursor:pointer;
+}
+.wm-pos-chip:hover{ color:var(--primary,#4f6df5); border-color:var(--primary,#4f6df5); background:#eef1ff; }
+/* ===== 词根词缀库管理界面 RootLibView ===== */
+.modal-rootlib{ max-width:1080px !important; width:96vw; }
+.rl-wrap{ display:flex; flex-direction:column; gap:10px; }
+.rl-intro{
+  font-size:13px; line-height:1.7; color:var(--text-2,#4b5563);
+  background:#f5f7ff; border:1px solid #e3e9ff; border-radius:8px; padding:9px 12px;
+}
+.rl-intro b{ color:var(--primary,#4f6df5); }
+.rl-toolbar{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.rl-search{
+  flex:0 0 240px; height:32px; padding:0 10px; font-size:13px;
+  border:1px solid var(--border,#e5e7eb); border-radius:7px; outline:none; background:#fff;
+}
+.rl-search:focus{ border-color:var(--primary,#4f6df5); box-shadow:0 0 0 3px rgba(79,109,245,.12); }
+.rl-sel{
+  height:32px; padding:0 8px; font-size:13px; border-radius:7px;
+  border:1px solid var(--border,#e5e7eb); background:#fff; color:var(--text-1); outline:none; cursor:pointer;
+}
+.rl-stat{ font-size:12px; color:var(--text-3,#9ca3af); }
+.rl-table-wrap{
+  border:1px solid var(--border,#e5e7eb); border-radius:10px; overflow:auto; background:#fff;
+  /* v32：原 max-height:min(58vh,560px) 固定一屏只容得下约 31 行，用户极易误判「词根库只有 31 条」。
+     改为自适应弹窗剩余高度（见下方 .modal-rootlib 规则），使底部「共 N 条」提示常驻可见，
+     并加粗滚动条，明确列表是完整且可滚动的。 */
+  max-height:min(70vh, 720px);
+  /* 只保留 ::-webkit-scrollbar 定制（Chromium/Edge 生效）；不写 scrollbar-width，避免退化为 2px overlay 细条 */
+}
+/* v32：面板内容随弹窗高度自适应——列表吃满剩余空间，统计行与底部说明始终可见 */
+.modal-rootlib .rl-wrap{ flex:1 1 auto; min-height:0; }
+.modal-rootlib .rl-table-wrap{ flex:1 1 auto; min-height:0; max-height:none; }
+.rl-table-wrap::-webkit-scrollbar{ width:12px; height:12px; }
+.rl-table-wrap::-webkit-scrollbar-track{ background:transparent; }
+.rl-table-wrap::-webkit-scrollbar-thumb{
+  background:#b9c0cc; border-radius:8px; border:3px solid #fff; background-clip:padding-box;
+}
+.rl-table-wrap::-webkit-scrollbar-thumb:hover{ background:#9aa3b2; background-clip:padding-box; }
+.rl-foot{ font-size:12px; color:var(--text-3,#9ca3af); line-height:1.6; flex-shrink:0; }
+.rl-foot b{ color:var(--primary,#4f6df5); }
+.rl-table{ width:100%; border-collapse:collapse; font-size:13px; }
+.rl-table thead th{
+  position:sticky; top:0; z-index:1; background:#f8fafc; text-align:left;
+  font-weight:600; color:var(--text-2,#4b5563); font-size:12px;
+  padding:9px 10px; border-bottom:1px solid var(--border,#e5e7eb); white-space:nowrap;
+}
+.rl-table tbody td{ padding:8px 10px; border-bottom:1px solid #f1f3f5; vertical-align:middle; }
+.rl-table tbody tr:hover{ background:#fafbff; }
+.rl-table tbody tr:last-child td{ border-bottom:none; }
+.rl-form{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-weight:600; color:var(--primary,#4f6df5);
+}
+.rl-vars{ color:var(--text-2,#4b5563); font-size:12px; }
+.rl-type{
+  display:inline-block; padding:2px 8px; border-radius:20px; font-size:12px; line-height:1.6;
+  background:#eef1ff; color:#4f6df5;
+}
+.rl-type.prefix{ background:#fff3e6; color:#d97706; }
+.rl-type.suffix{ background:#e9f8ef; color:#059669; }
+.rl-src{ display:inline-block; padding:2px 8px; border-radius:20px; font-size:12px; }
+.rl-src.builtin{ background:#f1f3f5; color:#6b7280; }
+.rl-src.user{ background:#eef7ff; color:#2563eb; }
+.rl-actions{ white-space:nowrap; }
+.rl-actions button{
+  font-size:12px; padding:3px 9px; margin-right:6px; border-radius:6px; cursor:pointer;
+  border:1px solid var(--border,#e5e7eb); background:#fff; color:var(--text-2,#4b5563);
+}
+.rl-actions button:hover{ color:var(--primary,#4f6df5); border-color:var(--primary,#4f6df5); background:#eef1ff; }
+.rl-actions button.rl-del:hover{ color:#dc2626; border-color:#dc2626; background:#fef2f2; }
+.rl-actions button[disabled]{ opacity:.45; cursor:not-allowed; }
+.rl-empty{ padding:28px 16px; text-align:center; font-size:13px; color:var(--text-3,#9ca3af); }
+.rl-form-wrap{ display:flex; flex-direction:column; gap:10px; }
+.rl-frow{ display:flex; align-items:center; gap:10px; }
+.rl-frow label{ flex:0 0 52px; font-size:13px; color:var(--text-2,#4b5563); }
+.rl-frow input, .rl-frow select{
+  flex:1; height:34px; padding:0 10px; font-size:13px; border-radius:7px; outline:none;
+  border:1px solid var(--border,#e5e7eb); background:#fff;
+}
+.rl-frow input:focus, .rl-frow select:focus{ border-color:var(--primary,#4f6df5); box-shadow:0 0 0 3px rgba(79,109,245,.12); }
+.rl-ftip{ font-size:12px; color:var(--text-3,#9ca3af); line-height:1.6; }
+.rl-head-btn{
+  font-size:12px; padding:2px 8px; margin-left:8px; border-radius:6px; cursor:pointer;
+  border:1px solid var(--border,#e5e7eb); background:#fff; color:var(--text-2,#4b5563);
+}
