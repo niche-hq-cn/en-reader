@@ -426,23 +426,26 @@ python -m http.server 8899      # 任选静态服务器
 ## 7. 仓库当前状态
 
 - 远端：`https://github.com/niche-hq-cn/en-reader`（组织 `niche-hq-cn`，public）。
-- 分支：现有 3 条——`main`（默认展示分支，受保护，须走 PR）、`baseline/v30`（干净回滚锚点，仅作基线）、`feature/v33-modular-upgrade`（拆解版升级开发分支，按 v31→v32→v33 顺序叠加提交）。
+- 分支：现有 3 条——`main`（默认展示分支，受保护，须走 PR）、`baseline/v30`（回滚锚点，仅作基线）、`feature/v33-modular-upgrade`（拆解版升级开发分支，**v31/v32/v33 功能均已落地**）。
 - 分支与提交约定（一版本一提交、禁止直推 `main`、禁止强推、合并由管理员单独授权）详见 [UPGRADE_PLAN.md 第三节「分支与提交约定」](UPGRADE_PLAN.md)。
 **已入库提交线（`feature/v33-modular-upgrade`）**：
 
 | 提交 | 内容 |
 |---|---|
-| `cceb6e6` | feat: 初始提交拆解版工程 en-reader-modular（v30 基线） |
+| `cceb6e6` | feat: 初始提交拆解版工程 en-reader-modular（分支名 v30，实测内容为 v32 级拆解，已含 v31/v32 功能） |
 | `3045da7` | fix: 移除 index.html 重复引入 00-pdf-lib.js |
 | `a094664` | docs: 新增升级计划说明 UPGRADE_PLAN.md |
 | `3f068e3` | docs: 更新 README 分支现状与指向 UPGRADE_PLAN 第三节的跳转 |
+| `bdba078` | docs: README 第 7 节提交线与未入库清单对齐现状，同步 UPGRADE_PLAN 分支说明 |
+| `2b599e3` | docs: README 提交线表格补充说明 |
+| `373cfbc` | feat(v33): 落地 Agent 待办核验模块（新增 `modular/js/30-agent-todo.js` 并在 `modular/index.html` 引入） |
 
-> 上表列至 `3f068e3`；此后的纯文档提交按同一约定追加，功能提交自 v31 起重新起算。
+> v31（双击快捷收藏）、v32（词根库自愈）的代码在拆解源中已存在，随 `cceb6e6` 入库，因此不单独起实现提交，改为以 [docs/v31-v33_落地验收记录.md](docs/v31-v33_落地验收记录.md) 留痕。功能层面真正新增的只有 `373cfbc` 的 v33 模块。
 
 - 未入库（按约定）：单文件成品 `英语学习阅读器_待办核验版.html`、独立模块 `agent_todo.js`、`变更日志_31`~`_33`、`mcp_bridge/` 运行时队列、`备份/` 及发行包。单文件版仅作功能对照参考，不作为合并源。
 - `.gitignore` 策略：只纳入"人或会演进的资产"，排除 `离线翻译引擎/model/`（117 MB 可重下）、`*.bak*`、`__pycache__`、运行日志、系统杂项。
 
-**后续待办**：v31→v32→v33 的拆分落地顺序、各版落点文件与验收标准，见 [UPGRADE_PLAN.md](UPGRADE_PLAN.md) 第二、四节。
+**后续待办**：三版功能已全部落地并通过验收，剩余事项为「经授权后开 PR 到 `main`」。验收明细见 [docs/v31-v33_落地验收记录.md](docs/v31-v33_落地验收记录.md)，版本路线与落点见 [UPGRADE_PLAN.md](UPGRADE_PLAN.md) 第二、四节。
 
 ---
 
